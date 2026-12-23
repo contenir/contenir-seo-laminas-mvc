@@ -7,10 +7,12 @@ namespace Contenir\Seo\Laminas\Mvc;
 use Contenir\Resource\Core\Metadata\PageDefaultsInterface;
 use Contenir\Seo\Laminas\Mvc\Controller\SitemapController;
 use Contenir\Seo\Laminas\Mvc\Factory\HideFromSearchListenerFactory;
+use Contenir\Seo\Laminas\Mvc\Factory\InspectListenerFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SectionPageDefaultsFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SeoConfigFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SeoFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SitemapControllerFactory;
+use Contenir\Seo\Laminas\Mvc\Inspect\InspectListener;
 use Contenir\Seo\Laminas\Mvc\Listener\HideFromSearchListener;
 use Contenir\Seo\Laminas\Mvc\View\Helper\Seo;
 use Contenir\Seo\SeoConfig;
@@ -68,6 +70,7 @@ final class ConfigProvider
                     SeoConfig::class              => SeoConfigFactory::class,
                     PageDefaultsInterface::class  => SectionPageDefaultsFactory::class,
                     HideFromSearchListener::class => HideFromSearchListenerFactory::class,
+                    InspectListener::class        => InspectListenerFactory::class,
                 ],
             ],
             'view_helpers'    => [

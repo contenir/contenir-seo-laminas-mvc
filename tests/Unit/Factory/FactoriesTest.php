@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Contenir\Seo\Laminas\Mvc\Tests\Unit\Factory;
 
+use Contenir\Preview\PreviewEntry;
 use Contenir\Seo\Laminas\Mvc\Factory\HideFromSearchListenerFactory;
+use Contenir\Seo\Laminas\Mvc\Factory\InspectListenerFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SeoFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SitemapControllerFactory;
+use Contenir\Seo\Laminas\Mvc\Inspect\InspectListener;
 use Contenir\Seo\Laminas\Mvc\Listener\HideFromSearchListener;
 use Contenir\Seo\Laminas\Mvc\Tests\TestAsset\ArrayContainer;
+use Contenir\Seo\Laminas\Mvc\Tests\TestAsset\Previews;
 use Contenir\Seo\SeoConfig;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -41,6 +45,11 @@ final class FactoriesTest extends TestCase
                 [SeoConfig::class => new SeoConfig(), 'cms' => []],
                 'Service "cms" must be a Laminas\Navigation\AbstractContainer, array given',
             ],
+            'the check\'s preview entry'   => [
+                new InspectListenerFactory(),
+                [PreviewEntry::class => new stdClass()],
+                'Service "Contenir\Preview\PreviewEntry" must be a Contenir\Preview\PreviewEntry, stdClass given',
+            ],
             'a sitemap source'             => [
                 new SitemapControllerFactory(),
                 [
@@ -51,6 +60,15 @@ final class FactoriesTest extends TestCase
                 'Service "news" must be a Contenir\Seo\Laminas\Mvc\SitemapSourceInterface, stdClass given',
             ],
         ];
+    }
+
+    #[Test]
+    public function buildsTheChecksListenerOnTheSitesPreviewEntry(): void
+    {
+        static::assertInstanceOf(
+            InspectListener::class,
+            (new InspectListenerFactory())(new ArrayContainer([PreviewEntry::class => Previews::entry()])),
+        );
     }
 
     #[Test]

@@ -9,6 +9,7 @@ use Contenir\Seo\Laminas\Mvc\Tests\TestAsset\ArrayContainer;
 use Contenir\Seo\Laminas\Mvc\Tests\Trait\TempDirectoryTrait;
 use Contenir\Seo\Visibility\Visibility;
 use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -25,6 +26,19 @@ use function pack;
 final class SeoConfigFactoryTest extends TestCase
 {
     use TempDirectoryTrait;
+
+    /**
+     * @return array<string, array{string, mixed, bool}>
+     */
+    public static function recordsProvider(): array
+    {
+        return [
+            'on with the add-on'    => ['seo', true, true],
+            'on without the add-on' => ['tracking', true, true],
+            'off'                   => ['seo', false, false],
+            'not a switch'          => ['seo', 'yes', false],
+        ];
+    }
 
     #[Test]
     public function measuresTheShareImageInThePublicDirectory(): void
@@ -85,6 +99,31 @@ final class SeoConfigFactoryTest extends TestCase
             $config->sitemap->enabled,
             $config->visibility,
         ]);
+    }
+
+    #[Test]
+    #[DataProvider('recordsProvider')]
+    public function takesTheRecordsSwitchFromTheConfigWhereTheSettingsDoNotHaveIt(
+        string $addOn,
+        mixed $switch,
+        bool $expected,
+    ): void {
+        $this->writeConfig('extensions.global.php', ['extensions' => ['enabled' => [$addOn]]]);
+        $config                            = $this->config();
+        $config['contenir_seo']['records'] = $switch;
+
+        static::assertSame($expected, (new SeoConfigFactory())(new ArrayContainer(['config' => $config]))->records);
+    }
+
+    #[Test]
+    public function theSettingsRecordsSwitchWinsOverTheConfigs(): void
+    {
+        $this->writeConfig('extensions.global.php', ['extensions' => ['enabled' => ['seo']]]);
+        $config                                             = $this->config();
+        $config['settings']['extensions']['seo']['records'] = false;
+        $config['contenir_seo']['records']                  = true;
+
+        static::assertFalse((new SeoConfigFactory())(new ArrayContainer(['config' => $config]))->records);
     }
 
     #[Override]
