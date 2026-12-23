@@ -147,6 +147,21 @@ The SEO add-on's "Search engines" choice for this environment is kept in its loc
 hides every request whose host isn't the site URL's. A hidden copy sends `X-Robots-Tag: noindex, nofollow` on every
 response, writes a `noindex, nofollow` robots meta tag, and its robots.txt disallows everything.
 
+## The CMS's SEO check
+
+The SEO add-on's Overview checks what search engines and sharing sites would see of each record's page. It posts the
+record, signed as a preview is, to `/api/seo/inspect`, and the site answers with the page's status, its
+`X-Robots-Tag`, and its head as JSON: title, description, share image and alt text, canonical, robots and JSON-LD.
+The page is rendered as the record's preview is, through the application's own routing, and at the record's public
+path, so its canonical, share URL and breadcrumbs are its own. A page dispatched to a handler without routing, as a
+workflow page's preview is, is rendered the same way.
+
+The endpoint is there on a site that previews with
+[`contenir/contenir-preview-laminas-mvc`](https://github.com/contenir/contenir-preview-laminas-mvc) 0.2.2 or later,
+with its `contenir_preview` configuration: the token is the same, signed with the same keys. Install it with
+`composer require contenir/contenir-preview-laminas-mvc`. A site without it has no endpoint, and the check finds
+nothing to read.
+
 ## Without the SEO add-on
 
 The settings are read only when the SEO add-on is enabled in `config/autoload/extensions.global.php` or
@@ -163,6 +178,7 @@ return [
     'contenir_seo' => [
         'extensions_config' => 'config/autoload', // where extensions.global.php and .local.php are
         'public_path'       => 'public',          // the document root, to measure the share image
+        'records'           => false,             // what the <seo> blocks drive, where the settings don't say
         'sitemap_sources'   => [],                // services adding pages to the sitemap
     ],
 ];

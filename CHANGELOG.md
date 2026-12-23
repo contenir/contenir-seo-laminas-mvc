@@ -6,6 +6,27 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Added
+
+- `Inspect\InspectListener` answers `POST /api/seo/inspect` with what search engines would see of a record's page: its
+  status, the `X-Robots-Tag` it is sent with, and its title, description, share image and alt text, canonical, robots and
+  JSON-LD nodes, as the one JSON every adapter gives the CMS's SEO check (contenir-seo's `InspectAnswer`). The CMS opens it
+  with a signed preview token, as it does a preview, and the page is rendered as the preview would render it, through the
+  application's routing, at the record's public path, which the CMS posts as `path`. A page dispatched to a handler
+  without routing, as a workflow page's preview is, is rendered there too. The request is marked
+  `Cache-Control: no-cache, no-store` and the page caches are asked to stand aside. The listener is attached only on a site
+  with `contenir_preview` configured and `contenir/contenir-preview-laminas-mvc` installed; it is suggested, not required.
+- The master switch for what a site's `<seo>` blocks drive can be set in `contenir_seo.records`, where the settings don't
+  have `extensions.seo.records`, as the Mezzio adapter reads it. It is off unless a site turns it on.
+
+### Changed
+
+- Requires `contenir/contenir-seo` ^0.12, for the shared `HeadReader` and `InspectAnswer`. It conflicts with
+  `contenir/contenir-preview-laminas-mvc` before 0.2.2: an older one dispatches a handler only at the preview endpoint, so
+  every workflow page would answer 404, and marks the page the check reads as a preview.
+
 ## [0.6.0] - 2026-11-20
 
 ### Added

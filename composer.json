@@ -20,7 +20,7 @@
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "contenir/contenir-db-model": "^2.0.0-rc6",
         "contenir/contenir-resource": "^2.0.0-RC11",
-        "contenir/contenir-seo": "^0.11",
+        "contenir/contenir-seo": "^0.12",
         "laminas/laminas-eventmanager": "^3.14",
         "laminas/laminas-http": "^2.19",
         "laminas/laminas-mvc": "^3.8",
@@ -31,12 +31,17 @@
         "psr/container": "^1.1 || ^2.0"
     },
     "require-dev": {
+        "contenir/contenir-preview-laminas-mvc": "^0.2.2",
         "contenir/contenir-qa-tools": "0.1.x-dev",
         "php-db/phpdb-sqlite": "^0.2.0 || 0.3.x-dev",
         "infection/infection": "^0.34.1",
         "phpunit/phpunit": "^11.5.42"
     },
+    "suggest": {
+        "contenir/contenir-preview-laminas-mvc": "Answers the CMS's SEO check at /api/seo/inspect, on a site that also previews with it"
+    },
     "conflict": {
+        "contenir/contenir-preview-laminas-mvc": "<0.2.2",
         "contenir/contenir-sitemap-laminas-mvc": "*",
         "contenir/contenir-mvc-sitemap": "*"
     },

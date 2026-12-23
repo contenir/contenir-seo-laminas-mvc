@@ -22,6 +22,7 @@ use function is_string;
  *     'contenir_seo' => [
  *         'extensions_config' => 'config/autoload', // where extensions.global.php and .local.php are
  *         'public_path'       => 'public',          // the document root, to measure the share image
+ *         'records'           => false,             // what the <seo> blocks drive, where the settings don't say
  *     ],
  *
  * @api
@@ -49,9 +50,12 @@ final class SeoConfigFactory
         $directory = $options['extensions_config'] ?? self::EXTENSIONS_CONFIG;
         $enabled   = EnabledAddOns::fromDirectory(is_string($directory) ? $directory : self::EXTENSIONS_CONFIG);
         $public    = $options['public_path'] ?? self::PUBLIC_PATH;
+        $records   = true === ($options['records'] ?? null);
 
         return (new ShareImageSize(is_string($public) ? $public : self::PUBLIC_PATH))->measure(
-            $enabled->has(self::HANDLE) ? SeoConfig::fromSettings($settings) : SeoConfig::fromCoreSettings($settings),
+            $enabled->has(self::HANDLE)
+                ? SeoConfig::fromSettings($settings, $records)
+                : SeoConfig::fromCoreSettings($settings, $records),
         );
     }
 }
