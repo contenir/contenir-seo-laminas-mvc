@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c3542f88fe58ee3254edbb03bc134f3",
+    "content-hash": "f4ccd23c7c9e1f4b1283eae72b000876",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -2092,16 +2092,16 @@
         },
         {
             "name": "contenir/contenir-preview-laminas-mvc",
-            "version": "v0.2.1",
+            "version": "v0.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/contenir/contenir-preview-laminas-mvc.git",
-                "reference": "2bf3b959d3a769ba1a505e711f038f63cf624e0d"
+                "reference": "52dde7dadff5efc596b976b9f08b7b71b2243370"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/contenir/contenir-preview-laminas-mvc/zipball/2bf3b959d3a769ba1a505e711f038f63cf624e0d",
-                "reference": "2bf3b959d3a769ba1a505e711f038f63cf624e0d",
+                "url": "https://api.github.com/repos/contenir/contenir-preview-laminas-mvc/zipball/52dde7dadff5efc596b976b9f08b7b71b2243370",
+                "reference": "52dde7dadff5efc596b976b9f08b7b71b2243370",
                 "shasum": ""
             },
             "require": {
@@ -2152,9 +2152,9 @@
             ],
             "support": {
                 "issues": "https://github.com/contenir/contenir-preview-laminas-mvc/issues",
-                "source": "https://github.com/contenir/contenir-preview-laminas-mvc/tree/v0.2.1"
+                "source": "https://github.com/contenir/contenir-preview-laminas-mvc/tree/v0.2.2"
             },
-            "time": "2026-12-23T02:16:41+00:00"
+            "time": "2026-12-23T02:34:55+00:00"
         },
         {
             "name": "contenir/contenir-qa-tools",

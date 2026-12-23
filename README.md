@@ -157,7 +157,7 @@ path, so its canonical, share URL and breadcrumbs are its own. A page dispatched
 workflow page's preview is, is rendered the same way.
 
 The endpoint is there on a site that previews with
-[`contenir/contenir-preview-laminas-mvc`](https://github.com/contenir/contenir-preview-laminas-mvc) 0.2.1 or later,
+[`contenir/contenir-preview-laminas-mvc`](https://github.com/contenir/contenir-preview-laminas-mvc) 0.2.2 or later,
 with its `contenir_preview` configuration: the token is the same, signed with the same keys. Install it with
 `composer require contenir/contenir-preview-laminas-mvc`. A site without it has no endpoint, and the check finds
 nothing to read.

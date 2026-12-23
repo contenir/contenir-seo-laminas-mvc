@@ -23,7 +23,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Requires `contenir/contenir-seo` ^0.12, for the shared `HeadReader` and `InspectAnswer`.
+- Requires `contenir/contenir-seo` ^0.12, for the shared `HeadReader` and `InspectAnswer`. It conflicts with
+  `contenir/contenir-preview-laminas-mvc` before 0.2.2: an older one dispatches a handler only at the preview endpoint, so
+  every workflow page would answer 404, and marks the page the check reads as a preview.
 
 ## [0.6.0] - 2026-11-20
 

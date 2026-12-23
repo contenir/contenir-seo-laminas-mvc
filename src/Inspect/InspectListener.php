@@ -49,7 +49,7 @@ final class InspectListener extends AbstractListenerAggregate
     /** Runs before the router (RouteListener listens at 1), as the preview listener does */
     public const int ROUTE_PRIORITY = 100;
 
-    /** Runs after every listener that sets a header on the page: the hidden copy's, a preview's, a site's */
+    /** Runs after every listener that sets a header on the page, such as the hidden copy's and a site's */
     public const int FINISH_PRIORITY = -1000;
 
     /** The MvcEvent parameter that says this request is an inspection */

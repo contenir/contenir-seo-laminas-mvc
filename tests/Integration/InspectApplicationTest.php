@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Contenir\Seo\Laminas\Mvc\Tests\Integration;
 
+use Contenir\Preview\Laminas\Mvc\PreviewListener;
+use Contenir\Preview\Laminas\Mvc\TargetMatcher;
+use Contenir\Preview\PreviewContext;
 use Contenir\Preview\PreviewEntry;
+use Contenir\Preview\PreviewResponse;
 use Contenir\Seo\Laminas\Mvc\Inspect\InspectListener;
 use Contenir\Seo\Laminas\Mvc\Module;
 use Contenir\Seo\Laminas\Mvc\Tests\TestAsset\HandlerResolver;
@@ -174,5 +178,21 @@ final class InspectApplicationTest extends TestCase
             [200, 'Spa rituals', 'https://www.site.test/work/house'],
             [$answer['status'], $answer['title'], $answer['canonical']],
         );
+    }
+
+    #[Test]
+    public function theSitesOwnPreviewListenerLeavesTheCheckedPageAsItIs(): void
+    {
+        $context = new PreviewContext();
+        $entry   = Previews::entry($context);
+        $config  = ['contenir_preview' => ['issuer' => 'https://admin.site.test']];
+
+        $application = self::application($config, [PreviewEntry::class => $entry]);
+        (new PreviewListener($entry, new TargetMatcher(), $context, new PreviewResponse(Previews::config()), true))
+            ->attach($application->getEventManager());
+        /** @var array<string, mixed> $answer */
+        $answer = json_decode(self::render($application)->getContent(), associative: true);
+
+        static::assertSame([null, 200], [$answer['robotsHeader'], $answer['status']]);
     }
 }

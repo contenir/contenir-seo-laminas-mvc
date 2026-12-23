@@ -30,14 +30,15 @@ final class Previews
         return new PreviewConfig('https://admin.site.test', 'https://www.site.test', ['k1' => self::SHARED], 'k1');
     }
 
-    public static function entry(): PreviewEntry
+    public static function entry(?PreviewContext $context = null): PreviewEntry
     {
-        $clock = new FrozenClock();
+        $clock   = new FrozenClock();
+        $context ??= new PreviewContext();
 
         return new PreviewEntry(
             new TokenVerifier(self::config(), $clock, new InMemoryReplayGuard($clock)),
             new ResolverRegistry([self::HOME => new PathResolver(), self::RESOURCE => new HandlerResolver()]),
-            new PreviewContext(),
+            $context,
         );
     }
 
