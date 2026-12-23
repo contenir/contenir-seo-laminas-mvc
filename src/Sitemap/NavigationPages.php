@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Contenir\Seo\Laminas\Mvc\Sitemap;
 
+use Contenir\Db\Model\Exception\ExceptionInterface as DbModelException;
 use Contenir\Seo\Laminas\Mvc\SitemapSourceInterface;
 use Contenir\Seo\Sitemap\Page;
 use DateTimeInterface;
@@ -27,7 +28,8 @@ use const PHP_URL_PATH;
  * sitemap pages. Each page's own properties add to it:
  *
  * - lastmod: when its record last changed (a date string or DateTimeInterface);
- * - images: its image URLs or paths (a list, or one string);
+ * - images: its image URLs or paths (a list, or one string), which its record's share image replaces where the site
+ *   gives the sitemap its records (see PageImages);
  * - robots: its robots value, such as "noindex";
  * - workflow: its workflow (page, news, redirect…), which a site can leave out.
  *
@@ -40,6 +42,7 @@ final readonly class NavigationPages implements SitemapSourceInterface
      */
     public function __construct(
         private AbstractContainer $navigation,
+        private ?PageImages $images = null,
     ) {}
 
     /**
@@ -99,19 +102,23 @@ final readonly class NavigationPages implements SitemapSourceInterface
 
     /**
      * @return list<Page>
+     *
+     * @throws DbModelException When a page's record cannot be read.
      */
     #[Override]
     public function pages(): array
     {
         $pages = [];
         foreach (new RecursiveIteratorIterator($this->navigation, RecursiveIteratorIterator::SELF_FIRST) as $page) {
-            $pages[] = new Page(
+            $listed = new Page(
                 (string) $page->getHref(),
                 self::modified($page->get('lastmod')),
                 self::images($page->get('images')),
                 self::text($page->get('robots')),
                 self::text($page->get('workflow')),
             );
+
+            $pages[] = $this->images?->add($listed) ?? $listed;
         }
 
         return $pages;

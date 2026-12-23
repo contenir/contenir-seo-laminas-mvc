@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Contenir\Seo\Laminas\Mvc\Factory;
 
+use Contenir\Resource\Core\Metadata\PageMetadataBuilder;
+use Contenir\Resource\Core\ResourceManagerInterface;
 use Contenir\Seo\Laminas\Mvc\Controller\SitemapController;
 use Contenir\Seo\Laminas\Mvc\Sitemap\NavigationPages;
+use Contenir\Seo\Laminas\Mvc\Sitemap\PageImages;
 use Contenir\Seo\Laminas\Mvc\SitemapSourceInterface;
 use Contenir\Seo\SeoConfig;
 use Laminas\Navigation\AbstractContainer;
+use Laminas\Router\RouteInterface;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
@@ -21,13 +25,38 @@ use function is_string;
 
 /**
  * Builds the SitemapController with the site's SeoConfig and its sitemap's
- * sources: the "cms" navigation container, when the site has one, then
+ * sources: the "cms" navigation container, when the site has one (its pages list their record's share image, unless
+ * `sitemap_images` is false or the site's records switch (SeoConfig::$records) is off), then
  * each service named in contenir_seo.sitemap_sources.
  *
  * @api
  */
 final class SitemapControllerFactory
 {
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws ServiceNotCreatedException when a service has the wrong type.
+     */
+    private static function images(ContainerInterface $container): ?PageImages
+    {
+        $config = Services::get($container, SeoConfig::class, SeoConfig::class);
+        if (
+            ! $config->records
+            || ! Options::fromContainer($container)->flag('sitemap_images', true)
+            || ! $container->has(ResourceManagerInterface::class)
+            || ! $container->has('Router')
+        ) {
+            return null;
+        }
+
+        return new PageImages(
+            Services::get($container, ResourceManagerInterface::class, ResourceManagerInterface::class),
+            Services::get($container, PageMetadataBuilder::class, PageMetadataBuilder::class),
+            Services::get($container, 'Router', RouteInterface::class),
+            $config->site->origin,
+        );
+    }
+
     /**
      * @return list<string>
      *
@@ -55,6 +84,7 @@ final class SitemapControllerFactory
         if ($container->has(SitemapController::CONTAINER)) {
             $sources[] = new NavigationPages(
                 Services::get($container, SitemapController::CONTAINER, AbstractContainer::class),
+                self::images($container),
             );
         }
 

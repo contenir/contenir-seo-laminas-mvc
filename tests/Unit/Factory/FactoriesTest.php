@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Contenir\Seo\Laminas\Mvc\Tests\Unit\Factory;
 
 use Contenir\Preview\PreviewEntry;
+use Contenir\Resource\Core\ResourceManagerInterface;
 use Contenir\Seo\Laminas\Mvc\Factory\HideFromSearchListenerFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\InspectListenerFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SeoFactory;
@@ -14,6 +15,8 @@ use Contenir\Seo\Laminas\Mvc\Listener\HideFromSearchListener;
 use Contenir\Seo\Laminas\Mvc\Tests\TestAsset\ArrayContainer;
 use Contenir\Seo\Laminas\Mvc\Tests\TestAsset\Previews;
 use Contenir\Seo\SeoConfig;
+use Laminas\Navigation\Navigation;
+use Laminas\Router\Http\TreeRouteStack;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -49,6 +52,16 @@ final class FactoriesTest extends TestCase
                 new InspectListenerFactory(),
                 [PreviewEntry::class => new stdClass()],
                 'Service "Contenir\Preview\PreviewEntry" must be a Contenir\Preview\PreviewEntry, stdClass given',
+            ],
+            'the sitemap\'s resources'     => [
+                new SitemapControllerFactory(),
+                [
+                    SeoConfig::class                => new SeoConfig(records: true),
+                    'cms'                           => new Navigation(),
+                    ResourceManagerInterface::class => new stdClass(),
+                    'Router'                        => new TreeRouteStack(),
+                ],
+                'Service "Contenir\Resource\Core\ResourceManagerInterface" must be a Contenir\Resource\Core\ResourceManagerInterface, stdClass given',
             ],
             'a sitemap source'             => [
                 new SitemapControllerFactory(),
