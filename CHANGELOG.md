@@ -6,6 +6,23 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-23
+
+### Added
+
+- Share variants, as the Mezzio adapter has them. Where the site's records switch is on and its storage config declares a
+  variant named `share` (or `contenir_seo.share_variant`) cropped to a fixed size, every page's share image is pointed at it
+  (`ShareImageUrls`, a delegator of the image URL resolver) and sized from its declaration (`ShareImageSizes`, registered as
+  the image size resolver), so each reaches sharing sites the same shape. An image on another site, or of a kind that
+  can't be cropped, is left alone, and so is a site without the variant or without the asset module's profile service.
+- A page whose record is marked `visible: false` is sent with `X-Robots-Tag: noindex, follow`, as the Mezzio adapter sends
+  it. `HideFromSearchListener` reads the record the resource listener set on the MvcEvent; a hidden copy still gets
+  `noindex, nofollow`.
+
+### Changed
+
+- Requires `contenir/contenir-asset-laminas-mvc` ^2.2, for the share variants' URLs.
+
 ## [0.8.0] - 2026-12-23
 
 ### Added

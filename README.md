@@ -155,6 +155,21 @@ The SEO add-on's "Search engines" choice for this environment is kept in its loc
 hides every request whose host isn't the site URL's. A hidden copy sends `X-Robots-Tag: noindex, nofollow` on every
 response, writes a `noindex, nofollow` robots meta tag, and its robots.txt disallows everything.
 
+## Share images
+
+With the site's records switch on and a storage variant declared under the name `share` (or `contenir_seo.share_variant`)
+in `contenir/storage`'s `variants`, cropped to a fixed width and height (`fit` of `cover`), every page's share image
+is pointed at that variant, so each reaches sharing sites the same shape whichever field it came from, and its size
+is known without opening the file. An image that can't have one, such as one on another site, an SVG or a GIF, is
+left as it is. A site that declares no such variant, or has records off, keeps its images.
+
+## Undiscoverable pages
+
+A record marked `visible: false` keeps its address but is out of the sitemap and the site's listings, and its page is
+sent with `X-Robots-Tag: noindex, follow`, so it stays out of search results while its links are followed. A hidden
+copy's `noindex, nofollow` takes its place there. The record is the one contenir-resource-laminas-mvc's
+`ResourceListener` sets on the request.
+
 ## The CMS's SEO check
 
 The SEO add-on's Overview checks what search engines and sharing sites would see of each record's page. It posts the
@@ -189,6 +204,7 @@ return [
         'records'           => false,             // what the <seo> blocks drive, where the settings don't say
         'sitemap_sources'   => [],                // services adding pages to the sitemap
         'sitemap_images'    => true,              // each sitemap page lists its record's share image
+        'share_variant'     => 'share',           // the storage variant share images are made as
     ],
 ];
 ```
