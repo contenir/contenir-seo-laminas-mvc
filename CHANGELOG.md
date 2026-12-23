@@ -6,6 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-23
+
+### Added
+
+- Each sitemap page lists its record's share image, as the Mezzio adapter does. A navigation page doesn't carry its
+  record, so `Sitemap\PageImages` matches the page's address against the site's routes and reads the `resource_id` the
+  matching workflow route carries, then asks contenir-resource's page metadata builder for the image the page's own head
+  would give. It replaces the page's own `images` where there is one, and is on where the site's records switch is on and
+  the site registers the resource manager and a `Router`. `contenir_seo.sitemap_images` set to `false` turns it off.
+- `NavigationPages` takes the `PageImages` as an optional second argument.
+
 ## [0.7.0] - 2026-12-23
 
 ### Added

@@ -67,13 +67,21 @@ A navigation page can carry these properties:
 | Property | Holds |
 |---|---|
 | `lastmod` | When its record last changed: a date string, as contenir-workflow-laminas-mvc sets it, or a `DateTimeInterface` |
-| `images` | Its images, as URLs or paths on the site: a list, or one string |
+| `images` | Its images, as URLs or paths on the site: a list, or one string. Its record's share image replaces them (see below) |
 | `robots` | Its robots value; `noindex` leaves it out |
 | `workflow` | Its workflow (`page`, `news`, `redirect`…); the SEO add-on can leave chosen workflows out |
 
 Pages on another host (a menu link to a shop elsewhere) and fragments are left out, and each location is listed once.
 Which pages are in the navigation container at all is up to whatever builds it: inactive, unpublished or expired
 pages must be left out there.
+
+### Share images
+
+Where the site's records switch is on (the SEO add-on's, or `contenir_seo.records`) and contenir-resource's resource
+manager is registered, each page lists the share image its record gives it, as the page's own head does, through the
+site's page metadata builder. The record is found by matching the page's address against the site's routes, and taking
+the `resource_id` the matching workflow route carries; a page with no record, or a record that isn't published, keeps
+its own `images`. Set `sitemap_images` to `false` to list only the pages' own.
 
 ## robots.txt
 
@@ -180,6 +188,7 @@ return [
         'public_path'       => 'public',          // the document root, to measure the share image
         'records'           => false,             // what the <seo> blocks drive, where the settings don't say
         'sitemap_sources'   => [],                // services adding pages to the sitemap
+        'sitemap_images'    => true,              // each sitemap page lists its record's share image
     ],
 ];
 ```

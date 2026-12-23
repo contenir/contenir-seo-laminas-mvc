@@ -46,7 +46,10 @@ trait SitemapApplicationTrait
         ]);
     }
 
-    private static function services(SeoConfig $config): ArrayContainer
+    /**
+     * @param array<string, mixed> $extra Services the site registers besides these, or replacing them
+     */
+    private static function services(SeoConfig $config, array $extra = []): ArrayContainer
     {
         return new ArrayContainer([
             SeoConfig::class => $config,
@@ -55,6 +58,7 @@ trait SitemapApplicationTrait
             'news'           => new ArticleSource([
                 new Page('/news/hello', new DateTimeImmutable('2026-10-01T00:00:00+00:00')),
             ]),
+            ...$extra,
         ]);
     }
 
