@@ -18,6 +18,7 @@
     },
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "contenir/contenir-asset-laminas-mvc": "^2.2",
         "contenir/contenir-db-model": "^2.0.0-rc6",
         "contenir/contenir-resource": "^2.0.0-RC11",
         "contenir/contenir-seo": "^0.12",

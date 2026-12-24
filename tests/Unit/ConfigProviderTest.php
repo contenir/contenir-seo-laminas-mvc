@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Contenir\Seo\Laminas\Mvc\Tests\Unit;
 
+use Contenir\Resource\Core\Metadata\ImageSizeResolverInterface;
+use Contenir\Resource\Core\Metadata\ImageUrlResolverInterface;
 use Contenir\Resource\Core\Metadata\PageDefaultsInterface;
+use Contenir\Resource\Core\Metadata\PathImageUrlResolver;
 use Contenir\Seo\Laminas\Mvc\ConfigProvider;
 use Contenir\Seo\Laminas\Mvc\Controller\SitemapController;
 use Contenir\Seo\Laminas\Mvc\Factory\HideFromSearchListenerFactory;
@@ -12,6 +15,8 @@ use Contenir\Seo\Laminas\Mvc\Factory\InspectListenerFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SectionPageDefaultsFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SeoConfigFactory;
 use Contenir\Seo\Laminas\Mvc\Factory\SeoFactory;
+use Contenir\Seo\Laminas\Mvc\Factory\ShareImageSizesFactory;
+use Contenir\Seo\Laminas\Mvc\Factory\ShareImageUrlsDelegator;
 use Contenir\Seo\Laminas\Mvc\Factory\SitemapControllerFactory;
 use Contenir\Seo\Laminas\Mvc\Inspect\InspectListener;
 use Contenir\Seo\Laminas\Mvc\Listener\HideFromSearchListener;
@@ -68,11 +73,16 @@ final class ConfigProviderTest extends TestCase
             [
                 ['factories' => [SitemapController::class => SitemapControllerFactory::class]],
                 [
-                    'factories' => [
-                        SeoConfig::class              => SeoConfigFactory::class,
-                        PageDefaultsInterface::class  => SectionPageDefaultsFactory::class,
-                        HideFromSearchListener::class => HideFromSearchListenerFactory::class,
-                        InspectListener::class        => InspectListenerFactory::class,
+                    'factories'  => [
+                        ImageSizeResolverInterface::class => ShareImageSizesFactory::class,
+                        SeoConfig::class                  => SeoConfigFactory::class,
+                        PageDefaultsInterface::class      => SectionPageDefaultsFactory::class,
+                        HideFromSearchListener::class     => HideFromSearchListenerFactory::class,
+                        InspectListener::class            => InspectListenerFactory::class,
+                    ],
+                    'delegators' => [
+                        PathImageUrlResolver::class      => [ShareImageUrlsDelegator::class],
+                        ImageUrlResolverInterface::class => [ShareImageUrlsDelegator::class],
                     ],
                 ],
                 [
